@@ -112,6 +112,17 @@
         el.after(s);
       });
       window.dispatchEvent(new CustomEvent("confianca:consentimento", { detail: c }));
+      // Google Tag Manager: atualiza o Modo de Consentimento e avisa o GTM (evento "confianca_consentimento")
+      if (typeof window.gtag === "function") {
+        const m = c.marketing ? "granted" : "denied";
+        window.gtag("consent", "update", {
+          analytics_storage: c.analytics ? "granted" : "denied",
+          ad_storage: m, ad_user_data: m, ad_personalization: m,
+        });
+      }
+      (window.dataLayer = window.dataLayer || []).push({
+        event: "confianca_consentimento", consent_analytics: !!c.analytics, consent_marketing: !!c.marketing,
+      });
     };
 
     // Remove cookies de rastreamento conhecidos quando o consentimento é revogado

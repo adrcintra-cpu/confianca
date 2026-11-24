@@ -16,6 +16,31 @@ const ogImage = Astro.site ? new URL("/og-image.jpg", Astro.site).href : undefin
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
+    <!-- Google Tag Manager (GTM-WCDSCK6B) com Modo de Consentimento v2 (LGPD):
+         tudo começa "negado"; o banner de cookies libera análise/marketing quando o visitante aceita. -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+        analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted',
+        wait_for_update: 500
+      });
+      try {
+        var cc = JSON.parse(localStorage.getItem('confianca-consentimento') || 'null');
+        if (cc && cc.version === 1) {
+          var m = cc.marketing ? 'granted' : 'denied';
+          gtag('consent', 'update', {
+            analytics_storage: cc.analytics ? 'granted' : 'denied',
+            ad_storage: m, ad_user_data: m, ad_personalization: m
+          });
+        }
+      } catch (e) {}
+      gtag('js', new Date());
+      dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    </script>
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-WCDSCK6B"></script>
+    <!-- End Google Tag Manager -->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -48,6 +73,8 @@ const ogImage = Astro.site ? new URL("/og-image.jpg", Astro.site).href : undefin
     />
   </head>
   <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WCDSCK6B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <slot />
     <CookieConsent />
   </body>
