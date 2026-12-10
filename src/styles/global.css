@@ -612,6 +612,20 @@ p { text-wrap: pretty; }
 
 /* Footer */
 .site-footer { background: var(--navy-deep); border-top: 1px solid var(--line-dark); padding: 72px 0 32px; font-size: 0.9rem; }
+/* Formulário Bitrix24 no rodapé */
+.foot-form {
+  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px);
+  align-items: start; padding-bottom: clamp(48px, 6vw, 80px); margin-bottom: clamp(48px, 6vw, 72px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); scroll-margin-top: 96px;
+}
+.foot-form h2 { font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 500; line-height: 1.1; margin: 10px 0 16px; }
+.foot-form-copy .muted { max-width: 34ch; font-size: 1.02rem; }
+.foot-form-box {
+  min-height: 320px; padding: clamp(8px, 1.6vw, 16px); border-radius: var(--radius);
+  background: #fff; color: var(--navy); box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.6);
+}
+.foot-form-box .b24-form-wrapper { max-width: none; }
+@media (max-width: 860px) { .foot-form { grid-template-columns: minmax(0, 1fr); } }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1.4fr 1fr; gap: 40px; }
 .footer-grid img { width: 150px; height: auto; }
 .footer-grid .brand { display: inline-block; margin-bottom: 16px; }
